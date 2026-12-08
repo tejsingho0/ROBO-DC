@@ -1,32 +1,165 @@
-import { NativeTabs } from 'expo-router/native-tabs';
-import { useColorScheme } from 'react-native';
 
-import { Colors } from '@/constants/theme';
+import { Ionicons } from '@expo/vector-icons';
+import { Tabs } from 'expo-router';
+import { type ComponentProps } from 'react';
+import { StyleSheet, View } from 'react-native';
 
-export default function AppTabs() {
-  const scheme = useColorScheme();
-  const colors = Colors[scheme === 'dark' ? 'dark' : 'light'];
+const COLORS = {
+  background: '#101820',
+  primary: '#00D4FF',
+  muted: '#8FA3B5',
+};
 
+type IconName = ComponentProps<typeof Ionicons>['name'];
+
+type TabIconProps = {
+  name: IconName;
+  focused: boolean;
+};
+
+function TabIcon({ name, focused }: TabIconProps) {
   return (
-    <NativeTabs
-      backgroundColor={colors.background}
-      indicatorColor={colors.backgroundElement}
-      labelStyle={{ selected: { color: colors.text } }}>
-      <NativeTabs.Trigger name="index">
-        <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon
-          src={require('@/assets/images/tabIcons/home.png')}
-          renderingMode="template"
-        />
-      </NativeTabs.Trigger>
+    <View style={styles.iconWrapper}>
+      <Ionicons
+        name={name}
+        size={25}
+        color={focused ? COLORS.primary : COLORS.muted}
+      />
 
-      <NativeTabs.Trigger name="explore">
-        <NativeTabs.Trigger.Label>Explore</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon
-          src={require('@/assets/images/tabIcons/explore.png')}
-          renderingMode="template"
-        />
-      </NativeTabs.Trigger>
-    </NativeTabs>
+      {focused && <View style={styles.activeIndicator} />}
+    </View>
   );
 }
+
+export default function AppTabs() {
+  return (
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+
+        tabBarShowLabel: true,
+        tabBarLabelPosition: 'below-icon',
+
+        tabBarActiveTintColor: COLORS.primary,
+        tabBarInactiveTintColor: COLORS.muted,
+
+        tabBarStyle: styles.tabBar,
+        tabBarItemStyle: styles.tabItem,
+        tabBarLabelStyle: styles.label,
+
+        tabBarBackground: () => (
+          <View style={styles.tabBackground} />
+        ),
+      }}
+    >
+      {/* HOME */}
+      <Tabs.Screen
+        name="index"
+        options={{
+          title: 'Home',
+          tabBarIcon: ({ focused }) => (
+            <TabIcon
+              name="home-outline"
+              focused={focused}
+            />
+          ),
+        }}
+      />
+
+      {/* CONTROLLER */}
+      <Tabs.Screen
+        name="controller"
+        options={{
+          title: 'Control',
+          tabBarIcon: ({ focused }) => (
+            <TabIcon
+              name="game-controller-outline"
+              focused={focused}
+            />
+          ),
+        }}
+      />
+
+      {/* SETTINGS */}
+      <Tabs.Screen
+        name="settings"
+        options={{
+          title: 'Settings',
+          tabBarIcon: ({ focused }) => (
+            <TabIcon
+              name="settings-outline"
+              focused={focused}
+            />
+          ),
+        }}
+      />
+
+      {/* HIDDEN ROUTES */}
+      <Tabs.Screen
+        name="bluetooth"
+        options={{ href: null }}
+      />
+
+      <Tabs.Screen
+        name="wifi"
+        options={{ href: null }}
+      />
+    </Tabs>
+  );
+}
+
+const styles = StyleSheet.create({
+  tabBar: {
+    height: 50,
+
+    backgroundColor: COLORS.background,
+    borderTopWidth: 0,
+
+    elevation: 0,
+    shadowOpacity: 0,
+
+    // paddingTop: 5,
+    // paddingBottom: 4,
+  },
+
+  tabBackground: {
+    flex: 1,
+    backgroundColor: COLORS.background,
+  },
+
+  tabItem: {
+    flexDirection: 'column',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingTop: 0,
+  },
+
+  iconWrapper: {
+    width: 30,
+    height: 30,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  activeIndicator: {
+    position: 'absolute',
+    bottom: -1,
+
+    width: 18,
+    height: 3,
+
+    borderRadius: 3,
+    backgroundColor: COLORS.primary,
+  },
+
+  label: {
+    fontSize: 11,
+    fontWeight: '700',
+    lineHeight: 16,
+
+    marginTop: 4,
+    marginBottom: 0,
+
+    textAlign: 'center',
+  },
+});

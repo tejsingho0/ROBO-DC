@@ -3,7 +3,7 @@
     "name": "ROBO-DC",
     "slug": "ROBO-DC",
     "version": "1.0.0",
-    "orientation": "portrait",
+    "orientation": "landscape",
     "icon": "./assets/images/icon.png",
     "scheme": "robodc",
     "userInterfaceStyle": "automatic",
