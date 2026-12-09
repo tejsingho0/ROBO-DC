@@ -40,13 +40,16 @@ export default function AppTabs() {
         tabBarShowLabel: true,
         tabBarLabelPosition: 'below-icon',
 
+        // Active and inactive colors
         tabBarActiveTintColor: COLORS.primary,
         tabBarInactiveTintColor: COLORS.muted,
 
+        // Tab bar styling
         tabBarStyle: styles.tabBar,
         tabBarItemStyle: styles.tabItem,
         tabBarLabelStyle: styles.label,
 
+        // Tab bar background
         tabBarBackground: () => (
           <View style={styles.tabBackground} />
         ),
@@ -97,7 +100,10 @@ export default function AppTabs() {
       {/* HIDDEN ROUTES */}
       <Tabs.Screen
         name="bluetooth"
-        options={{ href: null }}
+        options={{
+          href: null,
+          headerShown: false,
+        }}
       />
 
       <Tabs.Screen
@@ -110,16 +116,11 @@ export default function AppTabs() {
 
 const styles = StyleSheet.create({
   tabBar: {
-    height: 50,
-
+    height: 65,
     backgroundColor: COLORS.background,
     borderTopWidth: 0,
-
     elevation: 0,
     shadowOpacity: 0,
-
-    // paddingTop: 5,
-    // paddingBottom: 4,
   },
 
   tabBackground: {
@@ -131,7 +132,7 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     justifyContent: 'center',
     alignItems: 'center',
-    paddingTop: 0,
+    paddingTop: 2,
   },
 
   iconWrapper: {
@@ -144,10 +145,8 @@ const styles = StyleSheet.create({
   activeIndicator: {
     position: 'absolute',
     bottom: -1,
-
     width: 18,
     height: 3,
-
     borderRadius: 3,
     backgroundColor: COLORS.primary,
   },
@@ -156,10 +155,8 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '700',
     lineHeight: 16,
-
     marginTop: 4,
     marginBottom: 0,
-
     textAlign: 'center',
   },
 });

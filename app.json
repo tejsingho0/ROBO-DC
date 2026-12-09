@@ -1,42 +1,67 @@
+
 {
   "expo": {
     "name": "ROBO-DC",
-    "slug": "ROBO-DC",
+    "slug": "robo-dc",
     "version": "1.0.0",
     "orientation": "landscape",
     "icon": "./assets/images/icon.png",
     "scheme": "robodc",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+
     "ios": {
-      "icon": "./assets/expo.icon"
-    },
-    "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      "supportsTablet": true,
+      "bundleIdentifier": "com.tejsingh11.ROBODC",
+      "infoPlist": {
+        "NSBluetoothAlwaysUsageDescription": "ROBO-DC uses Bluetooth to discover and connect to your ESP32 robot controller.",
+        "NSBluetoothPeripheralUsageDescription": "ROBO-DC uses Bluetooth to communicate with your ESP32 robot controller.",
+        "NSLocalNetworkUsageDescription": "ROBO-DC uses your local network to communicate with your ESP32 robot controller.",
+        "NSLocationWhenInUseUsageDescription": "Location permission may be required by Bluetooth-related functionality."
       },
-      "predictiveBackGestureEnabled": false
+      "entitlements": {
+        "com.apple.developer.networking.HotspotConfiguration": true
+      }
     },
-    "web": {
-      "output": "server",
-      "favicon": "./assets/images/favicon.png"
+
+    "android": {
+      "package": "com.tejsingh11.ROBODC",
+      "permissions": [
+        "INTERNET",
+        "ACCESS_NETWORK_STATE",
+        "ACCESS_WIFI_STATE",
+        "CHANGE_WIFI_STATE",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "NEARBY_WIFI_DEVICES",
+        "BLUETOOTH",
+        "BLUETOOTH_ADMIN",
+        "BLUETOOTH_SCAN",
+        "BLUETOOTH_CONNECT"
+      ]
     },
+
     "plugins": [
       "expo-router",
+      "expo-splash-screen",
       [
-        "expo-splash-screen",
+        "react-native-ble-plx",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "isBackgroundEnabled": false,
+          "modes": [],
+          "bluetoothAlwaysPermission": "ROBO-DC uses Bluetooth to connect to your ESP32 robot."
         }
       ]
     ],
+
     "experiments": {
-      "typedRoutes": true,
-      "reactCompiler": true
+      "typedRoutes": true
+    },
+
+    "extra": {
+      "eas": {
+        "projectId": "a7eb0e38-865b-4390-982e-3595cd170f62"
+      }
     }
   }
 }

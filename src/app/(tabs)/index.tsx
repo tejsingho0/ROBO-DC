@@ -12,6 +12,11 @@ import {
 
 import { Ionicons } from '@expo/vector-icons';
 
+import {
+  openBluetoothSettings,
+  openWifiSettings,
+} from '../../utils/deviceSettings';
+
 type Direction = 'Forward' | 'Backward' | 'Left' | 'Right';
 type Movement = Direction | 'Stopped';
 
@@ -211,10 +216,6 @@ export default function HomeScreen() {
           <Text style={styles.appTitle}>
             ROBOT CONTROL
           </Text>
-
-          <Text style={styles.subtitle}>
-            ESP32 REMOTE CONTROLLER
-          </Text>
         </View>
 
         {/* CONNECTION BUTTONS */}
@@ -222,6 +223,7 @@ export default function HomeScreen() {
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Bluetooth"
+            onPress={openBluetoothSettings}
             style={({ pressed }) => [
               styles.connectionButton,
               pressed && styles.connectionButtonPressed,
@@ -241,6 +243,7 @@ export default function HomeScreen() {
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Wi-Fi"
+            onPress={openWifiSettings}
             style={({ pressed }) => [
               styles.connectionButton,
               pressed && styles.connectionButtonPressed,
@@ -294,7 +297,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     borderBottomWidth: 1,
     borderBottomColor: '#263A48',
-    paddingVertical: 5,
+    padding: 10,
   },
 
   headerText: {
@@ -362,22 +365,12 @@ const styles = StyleSheet.create({
     alignItems: 'stretch',
     justifyContent: 'center',
     gap: 12,
-    paddingVertical: 8,
+    paddingVertical: 10,
   },
 
   // CONTROLLER PANEL
   controllerPanel: {
     flex: 1,
-    minWidth: 0,
-    minHeight: 0,
-    backgroundColor: COLORS.panel,
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: '#344B5B',
-    padding: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
   },
 
   panelHeader: {

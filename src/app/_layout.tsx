@@ -1,15 +1,53 @@
 
-import { DarkTheme, ThemeProvider } from 'expo-router';
+import {
+  DarkTheme,
+  Stack,
+  ThemeProvider,
+} from 'expo-router';
+import * as ScreenOrientation from 'expo-screen-orientation';
 import { StatusBar } from 'expo-status-bar';
-import { useColorScheme } from 'react-native';
+import { useEffect } from 'react';
 
-import AppTabs from '@/components/app-tabs';
+export default function RootLayout() {
+  useEffect(() => {
+    const lockOrientation = async () => {
+      try {
+        await ScreenOrientation.lockAsync(
+          ScreenOrientation.OrientationLock.LANDSCAPE
+        );
+      } catch (error) {
+        console.log('Orientation lock error:', error);
+      }
+    };
 
-export default function TabLayout() {
+    lockOrientation();
+
+    return () => {
+      // Keep landscape orientation when navigating.
+    };
+  }, []);
+
   return (
     <ThemeProvider value={DarkTheme}>
-      <StatusBar style="light" backgroundColor="#101820" />
-      <AppTabs />
+      <StatusBar
+        style="light"
+        backgroundColor="#101820"
+      />
+
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          orientation: 'landscape',
+          contentStyle: {
+            backgroundColor: '#101820',
+          },
+        }}
+      >
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="bluetooth" />
+        <Stack.Screen name="wifi" />
+        <Stack.Screen name="device-details" />
+      </Stack>
     </ThemeProvider>
   );
 }
