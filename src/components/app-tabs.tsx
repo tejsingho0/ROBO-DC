@@ -73,7 +73,7 @@ export default function AppTabs() {
       <Tabs.Screen
         name="controller"
         options={{
-          title: 'Control',
+          title: 'Custom Control',
           tabBarIcon: ({ focused }) => (
             <TabIcon
               name="game-controller-outline"
@@ -83,33 +83,6 @@ export default function AppTabs() {
         }}
       />
 
-      {/* SETTINGS */}
-      <Tabs.Screen
-        name="settings"
-        options={{
-          title: 'Settings',
-          tabBarIcon: ({ focused }) => (
-            <TabIcon
-              name="settings-outline"
-              focused={focused}
-            />
-          ),
-        }}
-      />
-
-      {/* HIDDEN ROUTES */}
-      <Tabs.Screen
-        name="bluetooth"
-        options={{
-          href: null,
-          headerShown: false,
-        }}
-      />
-
-      <Tabs.Screen
-        name="wifi"
-        options={{ href: null }}
-      />
     </Tabs>
   );
 }

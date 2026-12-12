@@ -46,7 +46,6 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="bluetooth" />
         <Stack.Screen name="wifi" />
-        <Stack.Screen name="device-details" />
       </Stack>
     </ThemeProvider>
   );
